@@ -1,0 +1,9 @@
+__pycache__/
+UCI HAR Dataset/
+venv/
+best_model.h5
+scalers.pkl
+X_train.npy
+y_train.npy
+X_test.npy
+y_test.npy
