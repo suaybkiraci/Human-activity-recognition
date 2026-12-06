@@ -21,7 +21,6 @@ pip install numpy pandas matplotlib scikit-learn tensorflow seaborn
 
 """
 
-from unittest import signals
 import numpy as np
 import os
 
@@ -51,6 +50,8 @@ X_train = load_inertial_signals('UCI HAR Dataset/train/Inertial Signals', subset
 X_test = load_inertial_signals('UCI HAR Dataset/test/Inertial Signals', subset='test')
 y_train = np.loadtxt('UCI HAR Dataset/train/y_train.txt').astype(int) - 1 
 y_test = np.loadtxt('UCI HAR Dataset/test/y_test.txt').astype(int) - 1
+# subject ids: the official split keeps train and test people apart (21 vs 9 subjects)
+subject_train = np.loadtxt('UCI HAR Dataset/train/subject_train.txt').astype(int)
 
 print(X_train.shape)  # (7352, 128, 9)
 print(X_test.shape)   # (2947, 128, 9)
@@ -61,3 +62,4 @@ np.save('X_train.npy', X_train)
 np.save('X_test.npy', X_test)
 np.save('y_train.npy', y_train)
 np.save('y_test.npy', y_test)
+np.save('subject_train.npy', subject_train)

@@ -3,12 +3,15 @@ import matplotlib.pyplot as plt
 from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping
 from tensorflow.keras.optimizers import Adam
 from model import build_inception_model
+import tensorflow as tf
+
+tf.keras.utils.set_random_seed(1)
 
 # Load preprocessed data
-X_train = np.load('X_train.npy')
-y_train = np.load('y_train.npy')
-X_test = np.load('X_test.npy')
-y_test = np.load('y_test.npy')
+X_train = np.load('X_train_scaled.npy')
+y_train = np.load('y_train_cat.npy')
+X_val = np.load('X_val_scaled.npy')
+y_val = np.load('y_val_cat.npy')
 
 # inception model
 input_shape = (X_train.shape[1], X_train.shape[2])  # (128, 9)
@@ -26,7 +29,7 @@ checkpoint=ModelCheckpoint('best_model.h5', monitor='val_loss', save_best_only=T
 
 history = model.fit(
     X_train, y_train,
-    validation_data=(X_test, y_test),
+    validation_data=(X_val, y_val),
     epochs=50, 
     batch_size=32,
     callbacks=[early_stop, checkpoint],
